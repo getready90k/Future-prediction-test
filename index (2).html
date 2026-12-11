@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOUR FUTURE — अपना भविष्य देखो</title>
+    <!-- Tailwind CSS for responsive layout & styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel (Cinematic), Poppins (Modern), Noto Sans Devanagari (Hindi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Cinematic Dark Red & Obsidian Theme */
+        :root {
+            --bg-obsidian: #080000;
+            --crimson-dark: #2b0000;
+            --crimson-glow: #ff1a1a;
+            --gold-accent: #d4af37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: #f8fafc;
+            font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 50% 15%, rgba(153, 0, 0, 0.35) 0%, rgba(20, 0, 0, 0.92) 60%, #050000 100%);
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', 'Noto Sans Devanagari', serif;
+        }
+
+        .font-hindi {
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+        }
+
+        /* Cinematic Intro Overlay */
+        #cinematic-intro {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: radial-gradient(circle at center, #260000 0%, #050000 85%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.1s;
+        }
+
+        #cinematic-intro.hidden-intro {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .intro-title-anim {
+            animation: cinematicZoom 2.8s ease-out forwards;
+            text-shadow: 0 0 25px rgba(255, 26, 26, 0.85), 0 0 60px rgba(212, 175, 55, 0.4);
+        }
+
+        @keyframes cinematicZoom {
+            0% {
+                opacity: 0;
+                transform: scale(0.85);
+                letter-spacing: 0.35em;
+            }
+            40% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                letter-spacing: 0.12em;
+            }
+        }
+
+        /* Glassmorphism Dark Crimson Card */
+        .crimson-glass {
+            background: linear-gradient(145deg, rgba(38, 2, 2, 0.78) 0%, rgba(12, 0, 0, 0.9) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 38, 38, 0.28);
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.9), 0 0 35px rgba(220, 20, 20, 0.18);
+        }
+
+        /* Form Inputs */
+        .mystic-input {
+            background: rgba(10, 0, 0, 0.75);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .mystic-input:focus {
+            outline: none;
+            border-color: #ff2a2a;
+            box-shadow: 0 0 15px rgba(255, 26, 26, 0.45);
+            background: rgba(25, 0, 0, 0.9);
+        }
+
+        /* Date/Time picker dark icon fix */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.85) sepia(1) saturate(5) hue-rotate(330deg);
+            cursor: pointer;
+        }
+
+        /* Big Pulsing CTA Button */
+        .btn-reveal {
+            background: linear-gradient(135deg, #b30000 0%, #ff1a1a 50%, #800000 100%);
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            box-shadow: 0 0 25px rgba(255, 26, 26, 0.55), inset 0 0 12px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: pulseGlow 2.4s infinite;
+        }
+
+        .btn-reveal:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 40px rgba(255, 26, 26, 0.85), inset 0 0 18px rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-reveal:active {
+            transform: scale(0.98);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 26, 26, 0.5), 0 0 5px rgba(212, 175, 55, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 38px rgba(255, 26, 26, 0.9), 0 0 14px rgba(212, 175, 55, 0.7);
+            }
+        }
+
+        /* Obito Kamui Canvas Overlay */
+        #kamui-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: #000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Screen Warp Effect during Kamui */
+        .kamui-suck-effect {
+            animation: kamuiDistort 2.6s cubic-bezier(0.6, 0.04, 0.98, 0.335) forwards;
+        }
+
+        @keyframes kamuiDistort {
+            0% {
+                transform: scale(1) rotate(0deg);
+                filter: blur(0px) contrast(100%);
+            }
+            60% {
+                transform: scale(0.65) rotate(180deg);
+                filter: blur(3px) contrast(150%);
+            }
+            100% {
+                transform: scale(0.01) rotate(720deg);
+                filter: blur(12px) contrast(250%);
+                opacity: 0;
+            }
+        }
+
+        /* Prank Reveal Bounce */
+        .prank-pop {
+            animation: prankBounce 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes prankBounce {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotate(-8deg);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.08) rotate(2deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #660000;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff1a1a;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between min-h-screen selection:bg-red-600 selection:text-white">
+
+    <!-- Background Ambient Floating Embers Canvas -->
+    <canvas id="bg-particles" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- 1. CINEMATIC OPENING ANIMATION OVERLAY -->
+    <div id="cinematic-intro">
+        <!-- Mystical Sharingan / Cosmic Ring SVG -->
+        <div class="relative mb-6 flex items-center justify-center">
+            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-red-600/60 animate-ping absolute"></div>
+            <svg class="w-24 h-24 sm:w-32 sm:h-32 animate-spin" style="animation-duration: 9s;" viewBox="0 0 100 100">
+                <defs>
+                    <radialGradient id="eyeGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#000000"/>
+                        <stop offset="45%" stop-color="#990000"/>
+                        <stop offset="90%" stop-color="#ff1a1a"/>
+                        <stop offset="100%" stop-color="#000000"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="46" fill="url(#eyeGrad)" stroke="#d4af37" stroke-width="1.5"/>
+                <circle cx="50" cy="50" r="28" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="50" cy="50" r="10" fill="#000"/>
+                <!-- Three Tomoe -->
+                <circle cx="50" cy="22" r="4.5" fill="#000"/>
+                <circle cx="74" cy="64" r="4.5" fill="#000"/>
+                <circle cx="26" cy="64" r="4.5" fill="#000"/>
+            </svg>
+        </div>
+
+        <h1 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-black text-center text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-amber-300 to-red-600 intro-title-anim px-4">
+            YOUR FUTURE
+        </h1>
+        <p class="font-hindi text-xl sm:text-3xl font-bold text-red-400 mt-3 tracking-widest animate-pulse">
+            अपना भविष्य देखो
+        </p>
+        <p class="text-xs sm:text-sm text-gray-400 mt-6 tracking-[0.25em] uppercase">
+            Unlocking Your Hidden Destiny...
+        </p>
+        <button type="button" onclick="dismissIntro()" class="mt-8 px-6 py-2 text-xs uppercase tracking-widest text-amber-300/80 border border-amber-400/30 rounded-full hover:bg-red-950/60 transition cursor-pointer">
+            Enter Now ➔
+        </button>
+    </div>
+
+    <!-- Custom Toast / Message Box (Replaces alert) -->
+    <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-[10000] hidden items-center gap-3 px-5 py-3 rounded-2xl bg-red-950/95 border border-amber-400/60 text-white shadow-2xl backdrop-blur-md transition-all duration-300">
+        <span id="toast-icon" class="text-xl">🔮</span>
+        <span id="toast-msg" class="text-sm font-medium">Message</span>
+    </div>
+
+    <!-- 2. MAIN APPLICATION CONTAINER -->
+    <main id="main-wrapper" class="relative z-10 flex-grow flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+
+        <!-- Header Branding -->
+        <header class="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-950/70 border border-red-500/30 text-amber-300 text-xs sm:text-sm font-semibold tracking-wider mb-3 shadow-lg">
+                <span>🔮</span>
+                <span>ANCIENT VEDIC & COSMIC ASTROLOGY</span>
+                <span>✨</span>
+            </div>
+            <h1 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-red-500 to-red-800 drop-shadow-[0_4px_20px_rgba(255,0,0,0.6)]">
+                YOUR FUTURE
+            </h1>
+            <h2 class="font-hindi text-2xl sm:text-3xl font-extrabold text-red-400 mt-1 tracking-wide drop-shadow">
+                — अपना भविष्य देखो —
+            </h2>
+        </header>
+
+        <!-- Emotional Hindi + English Shayari Card -->
+        <section class="w-full max-w-xl mx-auto mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-950/60 via-black/80 to-red-950/60 border border-amber-500/30 text-center shadow-xl">
+            <p class="font-hindi text-base sm:text-lg text-amber-200/95 font-medium leading-relaxed italic">
+                “सितारों की चाल और वक़्त का ये पैग़ाम है,<br>
+                तेरी किस्मत के पन्नों पर लिखा एक गहरा नाम है...<br>
+                जो छुपा है कल के अंधेरों में, आज वो राज़ खुलेगा!”
+            </p>
+            <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-red-500 to-transparent mx-auto my-2.5"></div>
+            <p class="text-xs sm:text-sm text-gray-300 italic font-light">
+                “The stars have aligned and destiny calls your name. What lies hidden in the shadows of tomorrow is about to be revealed...”
+            </p>
+        </section>
+
+        <!-- Form Card (Hidden after prank triggers) -->
+        <section id="form-card" class="w-full max-w-xl mx-auto crimson-glass rounded-3xl p-6 sm:p-8 transition-all duration-500">
+            <form id="future-form" class="space-y-5" novalidate>
+
+                <!-- Full Name -->
+                <div>
+                    <label for="user-name" class="block text-sm font-semibold text-amber-200 mb-1.5">
+                        Full Name <span class="text-red-400 font-hindi">(पूरा नाम)</span> *
+                    </label>
+                    <input type="text" id="user-name" required placeholder="Enter your full name / अपना नाम लिखें"
+                        class="mystic-input w-full px-4 py-3.5 rounded-xl text-sm sm:text-base placeholder-gray-500">
+                </div>
+
+                <!-- Date of Birth & Birth Time Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="user-dob" class="block text-sm font-semibold text-amber-200 mb-1.5">
+                            Date of Birth <span class="text-red-400 font-hindi">(जन्म तिथि)</span> *
+                        </label>
+                        <input type="date" id="user-dob" required
+                            class="mystic-input w-full px-4 py-3.5 rounded-xl text-sm sm:text-base text-gray-200">
+                    </div>
+
+                    <div>
+                        <label for="user-time" class="block text-sm font-semibold text-amber-200 mb-1.5">
+                            Birth Time <span class="text-red-400 font-hindi">(जन्म समय)</span> *
+                        </label>
+                        <input type="time" id="user-time" required
+                            class="mystic-input w-full px-4 py-3.5 rounded-xl text-sm sm:text-base text-gray-200">
+                    </div>
+                </div>
+
+                <!-- Rashi / Zodiac Sign -->
+                <div>
+                    <label for="user-rashi" class="block text-sm font-semibold text-amber-200 mb-1.5">
+                        Select Your Rashi <span class="text-red-400 font-hindi">(अपनी राशि चुनें)</span> *
+                    </label>
+                    <select id="user-rashi" required
+                        class="mystic-input w-full px-4 py-3.5 rounded-xl text-sm sm:text-base text-gray-200 cursor-pointer">
+                        <option value="" disabled selected>-- Choose Rashi / राशि चुनें --</option>
+                        <option value="Mesh (Aries) ♈">मेष — Mesh (Aries) ♈</option>
+                        <option value="Vrishabh (Taurus) ♉">वृषभ — Vrishabh (Taurus) ♉</option>
+                        <option value="Mithun (Gemini) ♊">मिथुन — Mithun (Gemini) ♊</option>
+                        <option value="Kark (Cancer) ♋">कर्क — Kark (Cancer) ♋</option>
+                        <option value="Singh (Leo) ♌">सिंह — Singh (Leo) ♌</option>
+                        <option value="Kanya (Virgo) ♍">कन्या — Kanya (Virgo) ♍</option>
+                        <option value="Tula (Libra) ♎">तुला — Tula (Libra) ♎</option>
+                        <option value="Vrishchik (Scorpio) ♏">वृश्चिक — Vrishchik (Scorpio) ♏</option>
+                        <option value="Dhanu (Sagittarius) ♐">धनु — Dhanu (Sagittarius) ♐</option>
+                        <option value="Makar (Capricorn) ♑">मकर — Makar (Capricorn) ♑</option>
+                        <option value="Kumbh (Aquarius) ♒">कुंभ — Kumbh (Aquarius) ♒</option>
+                        <option value="Meen (Pisces) ♓">मीन — Meen (Pisces) ♓</option>
+                    </select>
+                </div>
+
+                <!-- Big Reveal CTA Button -->
+                <div class="pt-3">
+                    <button type="submit" class="btn-reveal w-full py-4 px-6 rounded-2xl text-white font-extrabold text-base sm:text-lg tracking-wider uppercase flex items-center justify-center gap-3 cursor-pointer">
+                        <span>👁️</span>
+                        <span>REVEAL MY FUTURE • अपना भविष्य देखें</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 3. PRANK REVEAL CARD (Hidden initially, shown after Obito Kamui animation) -->
+        <section id="prank-result-card" class="hidden w-full max-w-xl mx-auto crimson-glass rounded-3xl p-7 sm:p-10 text-center border-2 border-red-500/70">
+            <div class="prank-pop">
+                <div class="inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-bold uppercase tracking-widest mb-4">
+                    🚨 Cosmic Reality Check 🚨
+                </div>
+
+                <h2 class="text-4xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-yellow-300 to-red-500 drop-shadow-lg mb-3">
+                    IT'S A PRANK! 😂
+                </h2>
+
+                <p class="font-hindi text-xl sm:text-2xl font-bold text-white mb-2">
+                    अरे <span id="prank-victim-name" class="text-amber-300 underline decoration-red-500">दोस्त</span>, उल्लू बन गए! 🤣
+                </p>
+
+                <p class="text-base sm:text-xl font-semibold text-red-300 mb-6">
+                    Send it to your friends 😜
+                </p>
+
+                <div class="p-4 rounded-2xl bg-black/60 border border-red-500/30 text-xs sm:text-sm text-gray-300 mb-6">
+                    कोई भविष्य-वविष्य नहीं दिखने वाला था! अब जल्दी से इसे अपने दोस्तों को भेजो और उनका भी पोपट बनाओ! 🎭🔥
+                </div>
+
+                <!-- Share & Retry Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button type="button" onclick="sharePrank()" class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-red-900/50 transition transform hover:scale-105 flex items-center justify-center gap-2 cursor-pointer">
+                        <span>📲</span>
+                        <span>Send to Friends / शेयर करें 😜</span>
+                    </button>
+
+                    <button type="button" onclick="resetForm()" class="py-3.5 px-5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-gray-200 font-semibold text-sm transition cursor-pointer">
+                        🔄 Try Again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 4. OBITO KAMUI VORTEX ANIMATION OVERLAY -->
+    <div id="kamui-overlay">
+        <canvas id="kamui-canvas" class="w-full h-full block"></canvas>
+        <div id="kamui-status" class="absolute bottom-14 left-1/2 -translate-x-1/2 text-center pointer-events-none">
+            <p class="font-cinzel text-lg sm:text-2xl font-bold text-red-500 tracking-[0.2em] animate-pulse">
+                KAMUI DIMENSION WARP...
+            </p>
+            <p class="font-hindi text-sm text-amber-300 mt-1">आपकी कुंडली ब्रह्मांड में जा रही है...</p>
+        </div>
+    </div>
+
+    <!-- 5. FOOTER WITH BOTTOM CORNER NOTICE & DISCREET ADMIN TRIGGER -->
+    <footer class="relative z-20 w-full px-4 py-3 flex flex-wrap items-center justify-between text-xs text-gray-500 border-t border-red-950/50 bg-black/60 backdrop-blur-sm">
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+            <span>Mystic Destiny Engine v2.6</span>
+        </div>
+
+        <!-- Requested Bottom Corner Notice + Discreet Admin Button -->
+        <div class="flex items-center gap-2 ml-auto">
+            <span id="saved-notice" class="text-gray-400/90 font-medium select-none">
+                Your details will be saved.
+            </span>
+            <button type="button" onclick="openAdminAuth()" title="Admin Access" class="p-1.5 rounded-lg text-gray-600 hover:text-red-400 hover:bg-red-950/50 transition cursor-pointer" aria-label="Admin Dashboard">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- 6. PRIVATE PASSWORD-PROTECTED ADMIN MODAL & DASHBOARD -->
+    <div id="admin-modal" class="fixed inset-0 z-[9500] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+
+        <!-- Password Login Box -->
+        <div id="admin-login-box" class="w-full max-w-md crimson-glass rounded-3xl p-6 sm:p-8 border border-red-500/40 text-center">
+            <div class="w-14 h-14 rounded-full bg-red-950 border border-amber-400/40 flex items-center justify-center mx-auto mb-4 text-2xl">
+                🔐
+            </div>
+            <h3 class="font-cinzel text-2xl font-bold text-amber-300 mb-1">Admin Access</h3>
+            <p class="text-xs text-gray-400 mb-5">Enter private password to view saved prank entries</p>
+
+            <form id="admin-login-form" class="space-y-4">
+                <input type="password" id="admin-password-input" placeholder="Enter Admin Password" required
+                    class="mystic-input w-full px-4 py-3 rounded-xl text-center tracking-widest text-base">
+
+                <div class="flex gap-3">
+                    <button type="button" onclick="closeAdminModal()" class="flex-1 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-gray-300 text-sm font-semibold cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold shadow-lg cursor-pointer">
+                        Unlock Dashboard
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Admin Dashboard Panel (Shown after correct password) -->
+        <div id="admin-dashboard-box" class="hidden w-full max-w-4xl crimson-glass rounded-3xl p-5 sm:p-8 border border-amber-500/40 max-h-[90vh] flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-red-900/60">
+                <div>
+                    <h3 class="font-cinzel text-xl sm:text-2xl font-black text-amber-300 flex items-center gap-2">
+                        <span>👁️</span>
+                        <span>ADMIN DASHBOARD — SAVED RECORDS</span>
+                    </h3>
+                    <p class="text-xs text-gray-400 mt-0.5">Total Victims Pranked on this Device: <span id="total-records-count" class="text-red-400 font-bold">0</span></p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="downloadWebsiteSource()" class="px-3 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/40 border border-amber-400/50 text-amber-200 text-xs font-semibold transition cursor-pointer">
+                        ⬇️ Download index.html
+                    </button>
+                    <button type="button" onclick="exportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/40 border border-emerald-400/50 text-emerald-200 text-xs font-semibold transition cursor-pointer">
+                        📊 Export CSV
+                    </button>
+                    <button type="button" onclick="clearAllRecords()" class="px-3 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/40 border border-red-500/50 text-red-300 text-xs font-semibold transition cursor-pointer">
+                        🗑️ Clear All
+                    </button>
+                    <button type="button" onclick="closeAdminModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition cursor-pointer">
+                        ✕ Close
+                    </button>
+                </div>
+            </div>
+
+            <!-- Saved Entries Table -->
+            <div class="overflow-x-auto overflow-y-auto flex-grow my-4 rounded-2xl border border-red-900/50 bg-black/50">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                        <tr class="bg-red-950/90 text-amber-300 border-b border-red-800/60">
+                            <th class="p-3 font-semibold">#</th>
+                            <th class="p-3 font-semibold">Name (नाम)</th>
+                            <th class="p-3 font-semibold">DOB (जन्म तिथि)</th>
+                            <th class="p-3 font-semibold">Birth Time</th>
+                            <th class="p-3 font-semibold">Rashi (राशि)</th>
+                            <th class="p-3 font-semibold">Submitted At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body" class="divide-y divide-red-950/60 text-gray-200">
+                        <!-- Rows populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-right text-[11px] text-gray-500">
+                Private Admin Vault • Active Password: <code class="text-amber-400/80">gudwin00</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ==========================================
+        // 1. CONFIGURATION & STATE
+        // ==========================================
+        const STORAGE_KEY = 'your_future_prank_records_v1';
+        const ADMIN_PASS = 'gudwin00'; // Private Admin Password
+
+        // Custom Toast Notification Helper (No alert() used)
+        function showToast(message, icon = '🔮') {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // ==========================================
+        // 2. CINEMATIC INTRO & AMBIENT EMBERS
+        // ==========================================
+        function dismissIntro() {
+            const intro = document.getElementById('cinematic-intro');
+            intro.classList.add('hidden-intro');
+        }
+
+        // Auto-dismiss intro after 3.2 seconds for smooth UX
+        window.addEventListener('load', () => {
+            initAmbientEmbers();
+            setTimeout(() => {
+                dismissIntro();
+            }, 3200);
+        });
+
+        // Floating Crimson Particles in Background
+        function initAmbientEmbers() {
+            const canvas = document.getElementById('bg-particles');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const embers = Array.from({ length: 45 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.5 + 0.8,
+                vy: -(Math.random() * 0.8 + 0.3),
+                vx: (Math.random() - 0.5) * 0.4,
+                alpha: Math.random() * 0.7 + 0.2
+            }));
+
+            function animateEmbers() {
+                ctx.clearRect(0, 0, width, height);
+                embers.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 45, 45, ${p.alpha})`;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = '#ff1a1a';
+                    ctx.fill();
+                });
+                requestAnimationFrame(animateEmbers);
+            }
+            animateEmbers();
+        }
+
+        // ==========================================
+        // 3. FORM SUBMISSION & DATA SAVING
+        // ==========================================
+        document.getElementById('future-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('user-name').value.trim();
+            const dob = document.getElementById('user-dob').value;
+            const time = document.getElementById('user-time').value;
+            const rashi = document.getElementById('user-rashi').value;
+
+            if (!name || !dob || !time || !rashi) {
+                showToast('कृपया अपनी सभी जानकारी भरें! (Please fill all fields)', '⚠️');
+                return;
+            }
+
+            // Save visitor details to localStorage
+            const newEntry = {
+                id: Date.now(),
+                name,
+                dob,
+                time,
+                rashi,
+                timestamp: new Date().toLocaleString('en-IN', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short'
+                })
+            };
+
+            saveRecord(newEntry);
+
+            // Set victim's name on prank card
+            document.getElementById('prank-victim-name').textContent = name;
+
+            // Trigger Obito Kamui Vortex Animation
+            triggerObitoKamuiAnimation();
+        });
+
+        function saveRecord(entry) {
+            try {
+                const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                existing.unshift(entry);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+            } catch (err) {
+                console.error('Storage error:', err);
+            }
+        }
+
+        // ==========================================
+        // 4. OBITO-STYLE KAMUI VORTEX ANIMATION
+        // ==========================================
+        function triggerObitoKamuiAnimation() {
+            const mainWrapper = document.getElementById('main-wrapper');
+            const kamuiOverlay = document.getElementById('kamui-overlay');
+            const canvas = document.getElementById('kamui-canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Warp main container first
+            mainWrapper.classList.add('kamui-suck-effect');
+
+            setTimeout(() => {
+                kamuiOverlay.style.display = 'flex';
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+                const maxRadius = Math.hypot(cx, cy) * 1.2;
+
+                let frame = 0;
+                const totalFrames = 150; // ~2.5 seconds at 60fps
+
+                function renderKamui() {
+                    frame++;
+                    const progress = frame / totalFrames;
+
+                    // Dark void background with subtle trail
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    // Accelerating rotation like Kamui suction
+                    ctx.rotate(progress * Math.PI * 10);
+
+                    // Draw swirling crimson & obsidian spiral arms
+                    const arms = 6;
+                    for (let a = 0; a < arms; a++) {
+                        ctx.save();
+                        ctx.rotate((a * Math.PI * 2) / arms);
+                        ctx.beginPath();
+                        for (let r = 5; r < maxRadius * (1 - progress * 0.45); r += 8) {
+                            const angle = r * 0.025 + progress * 8;
+                            const x = Math.cos(angle) * r;
+                            const y = Math.sin(angle) * r;
+                            if (r === 5) ctx.moveTo(x, y);
+                            else ctx.lineTo(x, y);
+                        }
+                        ctx.strokeStyle = a % 2 === 0 ? '#ff1a1a' : '#800000';
+                        ctx.lineWidth = 4 + (1 - progress) * 10;
+                        ctx.shadowBlur = 20;
+                        ctx.shadowColor = '#ff0000';
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+
+                    // Central Obito Mangekyou / Kamui Eye Core
+                    const eyeRadius = Math.max(12, 95 * (1 - progress * 0.75));
+                    const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, eyeRadius);
+                    grad.addColorStop(0, '#000000');
+                    grad.addColorStop(0.55, '#cc0000');
+                    grad.addColorStop(0.9, '#ff2a2a');
+                    grad.addColorStop(1, '#000000');
+
+                    ctx.beginPath();
+                    ctx.arc(0, 0, eyeRadius, 0, Math.PI * 2);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+
+                    // Mangekyou 3-blade swirl inside eye
+                    ctx.fillStyle = '#000000';
+                    for (let i = 0; i < 3; i++) {
+                        ctx.rotate((Math.PI * 2) / 3);
+                        ctx.beginPath();
+                        ctx.ellipse(eyeRadius * 0.45, 0, eyeRadius * 0.42, eyeRadius * 0.16, 0.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Center pupil
+                    ctx.beginPath();
+                    ctx.arc(0, 0, eyeRadius * 0.22, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ff1a1a';
+                    ctx.fill();
+
+                    ctx.restore();
+
+                    if (frame < totalFrames) {
+                        requestAnimationFrame(renderKamui);
+                    } else {
+                        // Flash white/red and reveal the prank!
+                        kamuiOverlay.style.background = '#ff1a1a';
+                        setTimeout(() => {
+                            kamuiOverlay.style.display = 'none';
+                            kamuiOverlay.style.background = '#000';
+                            mainWrapper.classList.remove('kamui-suck-effect');
+
+                            // Swap Form Card with Prank Reveal Card
+                            document.getElementById('form-card').classList.add('hidden');
+                            document.getElementById('prank-result-card').classList.remove('hidden');
+                        }, 180);
+                    }
+                }
+
+                renderKamui();
+            }, 650);
+        }
+
+        // ==========================================
+        // 5. SHARE & RESET PRANK FUNCTIONS
+        // ==========================================
+        function sharePrank() {
+            const shareText = "🔮 *YOUR FUTURE — अपना भविष्य देखो* 🔮\nसितारों की चाल और तुम्हारी किस्मत का राज़ खुल गया है! अभी अपना भविष्य देखो 👇\n" + window.location.href;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'YOUR FUTURE — अपना भविष्य देखो',
+                    text: shareText,
+                    url: window.location.href
+                }).catch(() => {});
+            } else {
+                // Fallback copy using execCommand for iframe compatibility
+                const tempInput = document.createElement('textarea');
+                tempInput.value = shareText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Prank link copied! अब दोस्तों को पेस्ट करके भेजो 😜', '📋');
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('future-form').reset();
+            document.getElementById('prank-result-card').classList.add('hidden');
+            document.getElementById('form-card').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 6. PRIVATE PASSWORD-PROTECTED ADMIN DASHBOARD
+        // ==========================================
+        function openAdminAuth() {
+            const modal = document.getElementById('admin-modal');
+            document.getElementById('admin-login-box').classList.remove('hidden');
+            document.getElementById('admin-dashboard-box').classList.add('hidden');
+            document.getElementById('admin-password-input').value = '';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const entered = document.getElementById('admin-password-input').value;
+
+            if (entered === ADMIN_PASS) {
+                document.getElementById('admin-login-box').classList.add('hidden');
+                document.getElementById('admin-dashboard-box').classList.remove('hidden');
+                renderAdminTable();
+                showToast('Welcome Admin! Access Granted.', '🔓');
+            } else {
+                showToast('Wrong Password! Access Denied.', '❌');
+                document.getElementById('admin-password-input').value = '';
+            }
+        });
+
+        function renderAdminTable() {
+            const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const tbody = document.getElementById('admin-table-body');
+            document.getElementById('total-records-count').textContent = records.length;
+
+            if (records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-gray-500">
+                            No entries recorded yet. Share the prank link to collect responses!
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = records.map((item, idx) => `
+                <tr class="hover:bg-red-950/40 transition">
+                    <td class="p-3 text-gray-400 font-mono">${records.length - idx}</td>
+                    <td class="p-3 font-bold text-amber-200">${escapeHtml(item.name)}</td>
+                    <td class="p-3 text-gray-300">${escapeHtml(item.dob)}</td>
+                    <td class="p-3 text-gray-300">${escapeHtml(item.time)}</td>
+                    <td class="p-3 text-red-300 font-medium">${escapeHtml(item.rashi)}</td>
+                    <td class="p-3 text-gray-400 text-xs">${escapeHtml(item.timestamp)}</td>
+                </tr>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function clearAllRecords() {
+            localStorage.removeItem(STORAGE_KEY);
+            renderAdminTable();
+            showToast('All saved records cleared!', '🗑️');
+        }
+
+        function exportCSV() {
+            const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            if (records.length === 0) {
+                showToast('No data available to export.', '⚠️');
+                return;
+            }
+
+            const headers = ['Name', 'Date of Birth', 'Birth Time', 'Rashi', 'Submitted At'];
+            const rows = records.map(r => [
+                `"${r.name.replace(/"/g, '""')}"`,
+                `"${r.dob}"`,
+                `"${r.time}"`,
+                `"${r.rashi}"`,
+                `"${r.timestamp}"`
+            ]);
+
+            const csvContent = [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'your_future_prank_entries.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV file downloaded!', '📊');
+        }
+
+        // Download complete single-file HTML directly as index.html
+        function downloadWebsiteSource() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('index.html downloaded!', '⬇️');
+        }
+    </script>
+</body>
+</html>
